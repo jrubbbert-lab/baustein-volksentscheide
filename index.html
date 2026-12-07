@@ -57,9 +57,8 @@ h1{position:relative;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:42
 .back p{margin:0 0 6px}.back cite{display:block;font-style:normal;font-size:13px;color:var(--mute)}
 .back q{font-weight:600}
 .arrow{width:22px;height:34px;color:var(--mute);margin:4px 0}
-.pair{display:flex;align-items:center;gap:8px;width:100%;max-width:560px}
-.pair .tile{flex:1}
-.pair .dbl{flex:none;font-size:24px;color:var(--mute)}
+.com p,.com ol{font-size:15px;margin:0 0 8px}
+.com ol{padding-left:20px}
 /* Faktenanalyse */
 .facts{position:relative;width:100%;max-width:440px;padding-left:58px}
 .loop{position:absolute;left:0;top:-70px;width:56px;height:calc(100% + 60px);color:var(--mute)}
@@ -125,7 +124,7 @@ footer ol{padding-left:20px;margin:0 0 14px}footer li{margin-bottom:4px}
 {
 const hx='<svg class="hx" viewBox="0 0 44 50"><polygon points="22,1 43,13 43,37 22,49 1,37 1,13" fill="currentColor"/></svg>';
 const arrow='<svg class="arrow" viewBox="0 0 22 34" aria-hidden="true"><path d="M11 2v26M3 21l8 9 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const PH='<p class="ph">Urteilsfrage: "Sollten wichtige politische Entscheidungen in Deutschland direkt vom Volk getroffen werden?" beantworten die Lernenden mit "Ja" oder "Nein" <br> 2-3 Lernende begründen ihr Urteil <br> Urteile (Spontanurteile) werden mit den Ergebnissen aus M1 verglichen .</p>';
+const PH='<p class="ph">Didaktischer Kommentar folgt.</p>';
 
 const T={
  fall:{t:'Entscheidungsfall',s:'Mehr Volksentscheide auf Bundesebene?',c:'var(--yel)',r:'Regel 1 · Entscheidungsproblem identifizieren',
@@ -172,21 +171,22 @@ const facts=[
 ];
 
 const rows=[
- {mid:tile('fall'),links:[L('M1: Umfrage: 71 % für bundesweite Abstimmungen','https://www.infranken.de/deutschland/umfrage-mehrheit-haelt-demokratie-fuer-richtig-art-6409740,PRINT','dpa/Infratest dimap, Okt. 2026 · 10–15 Min.')]},
- {mid:tile('spontan'),links:[L('Braucht die Demokratie ein Update?','https://www.zdf.de/video/explainer/funk-collection-funk-8423-1-102/funk-volksentscheide--co-braucht-die-demokratie-ein-update-102','funk/MrWissen2go · 23 Min.'),L('Klassenabstimmung vorher','','Platzhalter · Methode folgt')]},
- {mid:`<div class="pair">${tile('krit')}<span class="dbl" aria-hidden="true">⇄</span>${tile('sach')}</div>`,links:[L('Kriterien','','Platzhalter · Material folgt')]},
+ {mid:tile('fall'),com:'<p>Urteilsfrage: „Sollten wichtige politische Entscheidungen in Deutschland direkt vom Volk getroffen werden?“ wird den Lernenden als Entscheidungsfall präsentiert.</p>',links:[L('M1: Urteilsfrage „Sollten wichtige politische Entscheidungen in Deutschland direkt vom Volk getroffen werden?“','','Platzhalter · Link folgt')]},
+ {mid:tile('spontan'),com:'<p>Lernende stimmen mit „Ja“ oder „Nein“ ab. 2–3 Lernende begründen ihr Urteil. Ergebnisse werden mit M2 verglichen.</p>',links:[L('M2: Umfrage zu bundesweiten Volksabstimmungen','https://www.infranken.de/deutschland/umfrage-mehrheit-haelt-demokratie-fuer-richtig-art-6409740,PRINT','dpa/Infratest dimap, Okt. 2026 · 10–15 Min.'),L('Klassenabstimmung vorher','','Platzhalter · Methode folgt')]},
+ {mid:tile('krit'),com:'<p>M3 wird als Videoimpuls mit den Schülern geguckt. Lernende leiten aus dem Videoimpuls und den Spontanurteilen Urteilskriterien ab, z. B. „Mitbestimmung“ oder „Mündigkeit“.</p>',links:[L('M3: Videoimpuls: Braucht die Demokratie ein Update?','https://www.zdf.de/video/explainer/funk-collection-funk-8423-1-102/funk-volksentscheide--co-braucht-die-demokratie-ein-update-102','funk/MrWissen2go · 23 Min.')]},
+ {mid:tile('sach'),com:'<p>Aus den Urteilskriterien lassen sich Sachverhalte als notwendiges Prozesswissen ableiten.</p><ol><li>Was ist Demokratie?</li><li>Welche Demokratieformen gibt es?</li><li>Was ist ein Volksentscheid?</li><li>Vor- und Nachteile von Volksentscheiden</li></ol>',links:[L('Sachurteil','','Platzhalter · Material folgt')]},
  {mid:`<div class="facts"><svg class="loop" viewBox="0 0 56 200" preserveAspectRatio="none" aria-hidden="true"><path d="M52 180 C10 180 6 120 6 90 C6 40 20 14 44 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/><path d="M36 2 46 8 38 16" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
    <p class="loopnote">Faktenanalyse – mit Rückbezug auf die Kriterien (Regel 4)</p>
    ${facts.map(f=>`<div class="chip" style="--c:${f[1]}"><i></i>${f[0]}</div>`).join('')}</div>`,
-  links:facts.map(f=>G(...f)).join(''),raw:true},
- {mid:tile('detail'),links:[L('Mehr direkte Demokratie? Streitgespräch','https://www.bildung-lsa.de/pool/RRL_Lehrplaene/niveaubestimmende_Aufgaben_Gym/Sozialkunde/Sozi_11_nbA_mehr_direkte_Demokratie_END.docx','Bildungsserver Sachsen-Anhalt · 2 × 90 Min.')]},
- {mid:tile('gesamt'),links:[L('Methoden üben: Volksentscheide auf Bundesebene?','https://www2.klett.de/sixcms/media.php/229/454063_0183_Methoden_ueben_Diskussion.pdf','Klett · 45 Min.')]},
+  com:'<p>Das Prozesswissen wird mit M4.1 bis M4.4 bei den Lernenden in verschiedenen Methoden angebahnt.</p>',links:facts.map((f,i)=>G('M4.'+(i+1)+' · '+f[0],f[1],f[2])).join(''),raw:true},
+ {mid:tile('detail'),com:'<p>Lernende fällen für jedes Urteilskriterium ein begründetes Detailurteil. Z. B. „In Bezug auf die Mitbestimmung bin ich für Volksentscheide auf Bundesebene, da so jeder Bürger seine individuellen Wünschen kommunizieren und umsetzen kann.“ Das Bilden der Detailurteile kann einer diskursiven methodischen Auseinandersetzung folgen, z. B. eine Pro- und Kontradebatte.</p>',links:[L('Mehr direkte Demokratie? Streitgespräch','https://www.bildung-lsa.de/pool/RRL_Lehrplaene/niveaubestimmende_Aufgaben_Gym/Sozialkunde/Sozi_11_nbA_mehr_direkte_Demokratie_END.docx','Bildungsserver Sachsen-Anhalt · 2 × 90 Min.')]},
+ {mid:tile('gesamt'),com:'<p>Auf Grundlage der Detailurteile und der methodischen Auseinandersetzung fällen die Lernenden begründete Gesamturteile, veröffentlichen diese und vergleichen sie mit den Spontanurteilen.</p>',links:[L('Methoden üben: Volksentscheide auf Bundesebene?','https://www2.klett.de/sixcms/media.php/229/454063_0183_Methoden_ueben_Diskussion.pdf','Klett · 45 Min.')]},
  {mid:tile('pub'),links:[L('Veröffentlichung','','Platzhalter · Material folgt')],last:true}
 ];
 
 let h='<div class="colhead com">Didaktische Kommentare</div><div class="colhead" style="text-align:center">Schema</div><div class="colhead">Materialien</div>';
 rows.forEach((r,i)=>{const o=i*3;
- h+=`<div class="com" style="--o:${o+2}"><div class="lbl">Didaktischer Kommentar</div>${PH}</div>`;
+ h+=`<div class="com" style="--o:${o+2}"><div class="lbl">Didaktischer Kommentar</div>${r.com||PH}</div>`;
  h+=`<div class="mid" style="--o:${o+1}">${r.mid}${r.last?'':arrow}</div>`;
  h+=`<div class="lnk" style="--o:${o+3}"><div class="lbl">Materialien</div>${r.raw?r.links:`<ul>${r.links.join('')}</ul>`}</div>`;
 });
