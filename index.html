@@ -118,6 +118,7 @@ footer ol{padding-left:20px;margin:0 0 14px}footer li{margin-bottom:4px}
   <li>Vertiefend: Sander, Wolfgang / Igelbrink, Christian / Brüggen, Friedhelm (Hrsg.) (2014): UrteilsBildung – eine lösbare pädagogische Herausforderung. Berlin/Münster: Lit.</li>
  </ol>
  <p class="note">Entwurf, mit KI erstellt. Didaktische Kommentare folgen; die Materiallinks stammen aus der Recherche vom 01.12.2026 und werden noch angepasst.</p>
+ <p class="note">Entwurf mit KI erstellt, geprüft und angepasst.</p>
 </footer>
 
 <script>
@@ -147,12 +148,11 @@ const tile=k=>{const d=T[k];return `<button class="tile" type="button" aria-pres
  <span class="inner"><span class="face front">${hx}<span><h2>${d.t}</h2><p>${d.s}</p></span><span class="turn">↻ Sander</span></span>
  <span class="face back"><h3>${d.r}</h3>${d.b}</span></span></button>`};
 
-const L=(t,u,m)=>`<li>${u?`<a href="${u}">${t}</a>`:`<strong>${t}</strong>`}<small>${m}</small></li>`;
+const L=(t,u,m)=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`:`<strong>${t}</strong>`}<small>${m}</small></li>`;
 const G=(t,c,items)=>`<h4 style="--c:${c}"><i></i>${t}</h4><ul>${items.join('')}</ul>`;
 
 const facts=[
  ['Was ist Demokratie?','var(--yel)',[
-  L('Wer entscheidet, wie es läuft? (Abdelkratie)','https://www.bpb.de/mediathek/video/309749/demokratie-wer-entscheidet-wie-es-laeuft/','bpb-Video · 15–20 Min.'),
   L('Einmischen, mitentscheiden (einfach POLITIK)','https://www.bpb.de/themen/politisches-system/politik-einfach-fuer-alle/570397/einmischen-mitentscheiden/','bpb, einfache Sprache · 45 Min.'),
   L('Woran erkennt man eine Demokratie?','https://www.bpb.de/system/files/dokument_pdf/tb81_demokratie_sw.pdf','bpb Themenblätter Nr. 81 · 45 Min.')]],
  ['Demokratieformen','var(--red)',[
