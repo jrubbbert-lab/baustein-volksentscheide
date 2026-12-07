@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baustein Volksentscheide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich-freundlich, Fachkreis-Arbeitspapier im Schuldesign
+   IDEA: RBZ-Briefbogen mit Waben – das Schema als Kachelstrecke auf kariertem Papier
+   PICTURE: zentrale Wabenkacheln, die sich umdrehen, mit Pfeilen und Rückkopplungsschleife
+   COLOUR and TYPE: Weiß + RBZ-Wabenfarben (Gelb, Orange, Pink, Hellblau, Indigo, Lila, Petrol); Source Sans 3
+   LAYOUT: drei Spalten – Kommentare (getönt) | Schema | Materialien; unter 820px gestapelt */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121733);--ink:light-dark(#1d2233,#eef0f8);--mute:light-dark(#5d6378,#a9aec6);
+ --side:light-dark(rgba(46,61,143,.06),rgba(255,255,255,.05));--grid:light-dark(rgba(46,61,143,.07),rgba(255,255,255,.05));
+ --card:light-dark(#ffffff,#1b2147);--line:light-dark(#d9dceb,#323a66);
+ --yel:#f1b434;--ora:#ee8a2c;--red:#e5603b;--pink:#e05687;--sky:#56a7dc;--ind:#2f3e8e;--vio:#6a3f8f;--tea:#2a9d8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{position:relative;padding:28px max(5vw,16px) 22px;overflow:hidden}
+.hexes{position:absolute;right:-30px;top:-40px;width:min(560px,62vw);height:auto;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;position:relative}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{font-size:26px;font-weight:800;letter-spacing:.5px;line-height:1}
+.brand span{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+h1{position:relative;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:42px 0 8px;font-weight:800;text-wrap:balance;max-width:16ch}
+.lead{position:relative;margin:0;color:var(--mute);max-width:60ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.1fr);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-radius:14px}
+.colhead{font-weight:700;font-size:15px;padding:14px 18px 6px;color:var(--mute)}
+.com{background:var(--side);padding:14px 18px}
+.mid{padding:6px 16px;display:flex;flex-direction:column;align-items:center}
+.lnk{padding:14px 18px}
+.colhead.com{padding-top:14px;border-radius:14px 0 0 0}
+.grid>.com:last-of-type{border-radius:0 0 0 14px}
+.ph{color:var(--mute);font-style:italic;font-size:15px;margin:0}
+.lbl{display:none;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+/* Kacheln */
+.tile{all:unset;cursor:pointer;display:block;width:100%;max-width:440px;perspective:1200px;border-radius:16px}
+.tile:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.inner{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tile.on .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--card);
+ box-shadow:0 1px 0 var(--line),0 8px 22px -12px rgba(20,30,80,.35);border:1px solid var(--line);padding:16px 18px}
+.front{display:flex;gap:14px;align-items:center;min-height:96px}
+.front .hx{width:44px;height:50px;flex:none;color:var(--c)}
+.front h2{margin:0;font-size:22px;line-height:1.1;font-weight:800}
+.front p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.front .turn{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap;align-self:flex-end}
+.back{transform:rotateY(180deg);font-size:14.5px;line-height:1.45;border-top:5px solid var(--c)}
+.back h3{margin:0 0 6px;font-size:15px;color:var(--c);filter:brightness(.85)}
+.back p{margin:0 0 6px}.back cite{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.back q{font-weight:600}
+.arrow{width:22px;height:34px;color:var(--mute);margin:4px 0}
+.pair{display:flex;align-items:center;gap:8px;width:100%;max-width:560px}
+.pair .tile{flex:1}
+.pair .dbl{flex:none;font-size:24px;color:var(--mute)}
+/* Faktenanalyse */
+.facts{position:relative;width:100%;max-width:440px;padding-left:58px}
+.loop{position:absolute;left:0;top:-70px;width:56px;height:calc(100% + 60px);color:var(--mute)}
+.loopnote{font-size:13px;color:var(--mute);margin:0 0 8px}
+.chip{display:flex;align-items:center;gap:10px;padding:9px 14px;margin:6px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.chip i{width:14px;height:16px;flex:none;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* Links */
+.lnk ul{list-style:none;margin:0;padding:0}
+.lnk li{margin:0 0 10px;font-size:15px;line-height:1.35}
+.lnk li a{font-weight:600;text-decoration-color:var(--line);text-underline-offset:3px}
+.lnk li a:hover{text-decoration-color:currentColor}
+.lnk small{display:block;color:var(--mute);font-size:13px}
+.lnk h4{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:14px}
+.lnk h4:first-child{margin-top:0}
+.lnk h4 i{width:11px;height:12px;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+footer{max-width:1240px;margin:0 auto;padding:10px max(3vw,12px) 48px;font-size:14px;color:var(--mute)}
+footer h2{font-size:17px;color:var(--ink);margin:0 0 8px}
+footer ol{padding-left:20px;margin:0 0 14px}footer li{margin-bottom:4px}
+.note{border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:820px){
+ .grid{grid-template-columns:minmax(0,1fr);background-size:18px 18px}
+ .colhead{display:none}.lbl{display:block}
+ .com{order:2;border-radius:0!important;margin:0 4px}.mid{order:1}.lnk{order:3}
+ .grid>div{order:var(--o)!important}
+ .hexes{width:90vw;top:-60px;opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <svg class="hexes" viewBox="0 0 560 300" aria-hidden="true">
+  <defs><polygon id="h" points="40,0 80,23 80,69 40,92 0,69 0,23"/></defs>
+  <use href="#h" x="40" y="40" fill="#f1b434"/><use href="#h" x="170" y="10" fill="#ee8a2c"/><use href="#h" x="250" y="10" fill="#e05687"/>
+  <use href="#h" x="330" y="10" fill="#56a7dc"/><use href="#h" x="410" y="-20" fill="#6a3f8f" opacity=".9"/><use href="#h" x="490" y="10" fill="#2a9d8f"/>
+  <use href="#h" x="130" y="80" fill="#2f3e8e"/><use href="#h" x="210" y="80" fill="#e5603b"/><use href="#h" x="370" y="80" fill="#2a9d8f"/>
+  <use href="#h" x="450" y="80" fill="#e5603b"/><use href="#h" x="290" y="150" fill="#56a7dc"/><use href="#h" x="410" y="150" fill="#f1b434"/>
+  <use href="#h" x="490" y="150" fill="#2f3e8e"/><use href="#h" x="530" y="80" fill="#e05687"/>
+ </svg>
+ <div class="brand">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="9">
+   <path d="M24 4 41 14" stroke="#e05687"/><path d="M41 14v20" stroke="#ee8a2c"/><path d="M41 34 24 44" stroke="#f1b434"/>
+   <path d="M24 44 7 34" stroke="#2a9d8f"/><path d="M7 34V14" stroke="#56a7dc"/><path d="M7 14 24 4" stroke="#6a3f8f"/></g></svg>
+  <div><b>RBZ</b><span>Regionales Berufsbildungszentrum Dortmund</span></div>
+ </div>
+ <h1>Mehr Volksentscheide auf Bundesebene?</h1>
+ <p class="lead">Baustein Demokratie für den Fachkreis Demokratiebildung, strukturiert nach Wolfgang Sanders „Sieben Regeln der Urteilsbildung“. Tippe eine Kachel an: Sie dreht sich und zeigt die Erläuterung nach Sander.</p>
+</header>
+
+<main class="wrap">
+ <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+ <h2>Quellen der Erläuterungen</h2>
+ <ol>
+  <li>Sander, Wolfgang (o. J.): Sieben Regeln der Urteilsbildung. pbnetz, Universität Münster. <a href="http://egora.uni-muenster.de/pbnetz/bindata/siebenregelntext.pdf">egora.uni-muenster.de</a></li>
+  <li>Sander, Wolfgang (o. J.): Sieben Regeln der Urteils-Bildung. Materialtext, Forschen mit GrafStat. <a href="http://egora.uni-muenster.de/FmG/wahlen/bindata/mt_siebenregeln.pdf">egora.uni-muenster.de</a></li>
+  <li>Sander, Wolfgang / Sührig (o. J.): Arbeitsblatt 7: Unterrichtsmethoden der Urteilsbildung. pbnetz. <a href="http://egora.uni-muenster.de/pbnetz/bindata/urteilsbildung_7.pdf">egora.uni-muenster.de</a></li>
+  <li>Sander, Wolfgang (o. J.): Gesamturteil – Didaktische Hinweise. pbnetz. <a href="http://egora.uni-muenster.de/pbnetz/Gesamturteil_didaktische_Hinweise.htm">egora.uni-muenster.de</a></li>
+  <li>Sander, Wolfgang (2016): Strukturierte Urteilsbildung als soziale Praxis: Grundlegung mit Hilfe der „Sieben Regeln der Urteilsbildung“. bpb, 01.11.2016. <a href="https://www.bpb.de/lernen/grafstat/krise-und-sozialisation/240822/strukturierte-urteilsbildung">bpb.de</a></li>
+  <li>Sander, Wolfgang: Sachanalyse – Zur Relevanz von soziologischen Konzepten zur Analyse von Sozialisation und Krisen. bpb (PDF). <a href="https://www.bpb.de/system/files/dokument_pdf/Wolfgang%20Sander_Sachanalyse_Zur%20Relevanz%20von%20soziologischen%20Konzepten%20zur%20Analyse%20von%20Sozialisation%20und%20Krisen.pdf">bpb.de</a></li>
+  <li>Vertiefend: Sander, Wolfgang / Igelbrink, Christian / Brüggen, Friedhelm (Hrsg.) (2014): UrteilsBildung – eine lösbare pädagogische Herausforderung. Berlin/Münster: Lit.</li>
+ </ol>
+ <p class="note">Entwurf, mit KI erstellt. Didaktische Kommentare folgen; die Materiallinks stammen aus der Recherche vom 01.12.2026 und werden noch angepasst.</p>
+</footer>
+
+<script>
+{
+const hx='<svg class="hx" viewBox="0 0 44 50"><polygon points="22,1 43,13 43,37 22,49 1,37 1,13" fill="currentColor"/></svg>';
+const arrow='<svg class="arrow" viewBox="0 0 22 34" aria-hidden="true"><path d="M11 2v26M3 21l8 9 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PH='<p class="ph">Didaktischer Kommentar folgt.</p>';
+
+const T={
+ fall:{t:'Entscheidungsfall',s:'Mehr Volksentscheide auf Bundesebene?',c:'var(--yel)',r:'Regel 1 · Entscheidungsproblem identifizieren',
+  b:'<p>Ausgangspunkt ist ein <q>praktischer, in der Gegenwart bedeutsamer u. politisch strittiger Konflikt- oder Entscheidungsfall</q>.</p><p>Bearbeitet werden Fragen danach, was man tun soll – nicht reine Wissensfragen danach, was etwas ist oder wie es funktioniert. Der Fall muss aus Sicht der Handelnden relevant und in überschaubarer Zeit vorläufig entscheidbar sein.</p><cite>Sander o. J., Sieben Regeln der Urteilsbildung, Regel 1 [1]</cite>'},
+ spontan:{t:'Spontanurteile',s:'Erste, vorläufige Positionierung',c:'var(--ora)',r:'Arbeitsphase zu Regel 1',
+  b:'<p>Sander und Sührig verorten die <q>Bildung von Spontanurteilen</q> direkt nach der Präsentation des Falls, z. B. per Blitzlicht oder Abstimmung.</p><p>Die Lernenden urteilen zunächst auf Basis ihrer bisherigen Kenntnisse und Wertungen. Am Ende wird das Spontanurteil mit dem Gesamturteil verglichen.</p><cite>Sander/Sührig o. J., AB 7 [3]; vgl. Sander 2016 [5] und Gesamturteil – Didaktische Hinweise [4]</cite>'},
+ krit:{t:'Kriterien',s:'Woran messen wir die Entscheidung?',c:'var(--pink)',r:'Regel 2 · Beurteilungskriterien entwickeln',
+  b:'<p>Die Kriterien sind <q>so zu wählen, dass sie auch für die Beurteilung ähnlicher Fälle Gültigkeit beanspruchen können</q>.</p><p>Zuständig ist die praktische Vernunft: Normative Kriterien werden vor der Entscheidung festgelegt, denn aus Fakten allein folgt nicht, was sein soll. Sie können im Verlauf ergänzt werden.</p><cite>Sander o. J., Materialtext Sieben Regeln, Regel 2 [2]; vgl. [1]</cite>'},
+ sach:{t:'Sachurteil',s:'Was ist der Fall?',c:'var(--sky)',r:'Regel 3 · Sachverhalte prüfen',
+  b:'<p>Die für den Fall relevanten Tatsachenbehauptungen werden auf Richtigkeit und Wahrheit geprüft – zuständig ist hier die theoretische Vernunft, möglichst mit wissenschaftlichen Methoden. Wo Belege fehlen, wird das offen benannt.</p><p>Die Kriterien bestimmen, welche Fakten überhaupt geprüft werden müssen.</p><cite>vgl. Sander 2016, Regel 3 [5]; Sander o. J. [1]</cite>'},
+ detail:{t:'Detailurteile',s:'Ein Urteil je Kriterium',c:'var(--ind)',r:'Regel 4 · Einzelurteile entwickeln',
+  b:'<p>Kriterien (Sollen) und Sachverhalte (Sein) werden schrittweise besser aufeinander abgestimmt – durch wiederholtes Hin- und Herwenden des Blicks zwischen beiden. Vorrang hat die praktische Vernunft.</p><p>So entsteht entlang jedes Kriteriums ein eigenes Einzel- bzw. Detailurteil, bevor ein Gesamturteil gefällt wird.</p><cite>vgl. Sander o. J., Regel 4 [1][2]; Sander 2016 [5]</cite>'},
+ gesamt:{t:'Gesamturteil',s:'Abwägen und gewichten',c:'var(--vio)',r:'Regel 5 · Gesamturteil fällen',
+  b:'<p><q>Die Gesamtentscheidung ist so zu fällen, dass die Einzelurteile angemessen berücksichtigt werden.</q></p><p>Im Zweifel ist die Entscheidung vorzuziehen, die den geringsten Schaden verursacht und die Schwächsten am wenigsten belastet.</p><cite>Sander o. J., Gesamturteil – Didaktische Hinweise [4]; vgl. [1]</cite>'},
+ pub:{t:'Veröffentlichung',s:'Urteil zur Diskussion stellen',c:'var(--tea)',r:'Regel 6 · Gesamturteil veröffentlichen',
+  b:'<p><q>Urteile sind zu veröffentlichen.</q></p><p>Unsicherheiten, Widersprüche und Schwachstellen werden sichtbar gemacht, damit andere das Urteil prüfen und verbessern können. Urteile bleiben vorläufig; Minderheitspositionen sind erwünscht. Regel 7: Die Beteiligten setzen die Regeln 1–6 gemeinsam in Kraft.</p><cite>Sander, Sachanalyse (bpb), Regel 6 [6]; vgl. [1], [5]</cite>'}
+};
+
+const tile=k=>{const d=T[k];return `<button class="tile" type="button" aria-pressed="false" style="--c:${d.c}" aria-label="${d.t}: Erläuterung nach Sander anzeigen">
+ <span class="inner"><span class="face front">${hx}<span><h2>${d.t}</h2><p>${d.s}</p></span><span class="turn">↻ Sander</span></span>
+ <span class="face back"><h3>${d.r}</h3>${d.b}</span></span></button>`};
+
+const L=(t,u,m)=>`<li>${u?`<a href="${u}">${t}</a>`:`<strong>${t}</strong>`}<small>${m}</small></li>`;
+const G=(t,c,items)=>`<h4 style="--c:${c}"><i></i>${t}</h4><ul>${items.join('')}</ul>`;
+
+const facts=[
+ ['Was ist Demokratie?','var(--yel)',[
+  L('Wer entscheidet, wie es läuft? (Abdelkratie)','https://www.bpb.de/mediathek/video/309749/demokratie-wer-entscheidet-wie-es-laeuft/','bpb-Video · 15–20 Min.'),
+  L('Einmischen, mitentscheiden (einfach POLITIK)','https://www.bpb.de/themen/politisches-system/politik-einfach-fuer-alle/570397/einmischen-mitentscheiden/','bpb, einfache Sprache · 45 Min.'),
+  L('Woran erkennt man eine Demokratie?','https://www.bpb.de/system/files/dokument_pdf/tb81_demokratie_sw.pdf','bpb Themenblätter Nr. 81 · 45 Min.')]],
+ ['Demokratieformen','var(--red)',[
+  L('Direkte Demokratie und Bürgerbeteiligung','https://www.bpb.de/shop/materialien/themenblaetter/36492/direkte-demokratie-und-buergerbeteiligung/','bpb Themenblätter Nr. 88 · 90 Min.'),
+  L('Basisdemokratie / direkte Demokratie','https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/319914/basisdemokratie-direkte-demokratie/','Das junge Politik-Lexikon · 10 Min.'),
+  L('Spielarten der Demokratie','https://www.bpb.de/shop/materialien/thema-im-unterricht/148489/was-heisst-hier-demokratie/','bpb Thema im Unterricht · 45 Min.')]],
+ ['Volksentscheid','var(--sky)',[
+  L('Volksentscheid / Volksbegehren','https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/321355/volksentscheid-volksbegehren/','Das junge Politik-Lexikon · 10–15 Min.'),
+  L('Direkte Demokratie in NRW','https://www.im.nrw/sites/default/files/media/document/file/Direkte%20Demokratie.pdf','Innenministerium NRW · 45 Min.'),
+  L('Alle Volksentscheide in Deutschland','https://www.mehr-demokratie.de/fileadmin/pdf/2025/2025-10-13_VE-durch-VB_aktuell.pdf','Mehr Demokratie e. V. · 30 Min.'),
+  L('Vergleich Schweiz – Deutschland','https://www.schule-bw.de/faecher-und-schularten/gesellschaftswissenschaftliche-und-philosophische-faecher/gemeinschaftskunde/materialien-und-medien/partizipation/direkte-demokratie','schule-bw · 90 Min.')]],
+ ['Vor- und Nachteile','var(--vio)',[
+  L('12 Argumente pro und contra','https://www.bpb.de/system/files/pdf/12LBC8.pdf','bpb, AB 12 · 45 Min.'),
+  L('Pro und Kontra Volksentscheid','https://www.mehr-demokratie.de/fileadmin/pdf/2025/Positionspapiere/2025-06-26-Position01_Pro_Kontra_2014_WeberKampwirthRehmet.pdf','Mehr Demokratie, Positionspapier · 45 Min.'),
+  L('Argumente aus der Literatur','https://www.bundestag.de/resource/blob/412756/f0318de625fe7599d079184f62b8704b/WD-3-346-10-pdf-data.pdf','Wiss. Dienste des Bundestages · Lektüre')]]
+];
+
+const rows=[
+ {mid:tile('fall'),links:[L('Umfrage: 71 % für bundesweite Abstimmungen','https://www.infranken.de/deutschland/umfrage-mehrheit-haelt-demokratie-fuer-richtig-art-6409740,PRINT','dpa/Infratest dimap, Okt. 2026 · 10–15 Min.'),L('Einstiegsszenario Sara & Alaa','','Platzhalter · Material folgt')]},
+ {mid:tile('spontan'),links:[L('Braucht die Demokratie ein Update?','https://www.zdf.de/video/explainer/funk-collection-funk-8423-1-102/funk-volksentscheide--co-braucht-die-demokratie-ein-update-102','funk/MrWissen2go · 23 Min.'),L('Klassenabstimmung vorher','','Platzhalter · Methode folgt')]},
+ {mid:`<div class="pair">${tile('krit')}<span class="dbl" aria-hidden="true">⇄</span>${tile('sach')}</div>`,links:[L('Kriterien','','Platzhalter · Material folgt')]},
+ {mid:`<div class="facts"><svg class="loop" viewBox="0 0 56 200" preserveAspectRatio="none" aria-hidden="true"><path d="M52 180 C10 180 6 120 6 90 C6 40 20 14 44 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/><path d="M36 2 46 8 38 16" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+   <p class="loopnote">Faktenanalyse – mit Rückbezug auf die Kriterien (Regel 4)</p>
+   ${facts.map(f=>`<div class="chip" style="--c:${f[1]}"><i></i>${f[0]}</div>`).join('')}</div>`,
+  links:facts.map(f=>G(...f)).join(''),raw:true},
+ {mid:tile('detail'),links:[L('Mehr direkte Demokratie? Streitgespräch','https://www.bildung-lsa.de/pool/RRL_Lehrplaene/niveaubestimmende_Aufgaben_Gym/Sozialkunde/Sozi_11_nbA_mehr_direkte_Demokratie_END.docx','Bildungsserver Sachsen-Anhalt · 2 × 90 Min.')]},
+ {mid:tile('gesamt'),links:[L('Methoden üben: Volksentscheide auf Bundesebene?','https://www2.klett.de/sixcms/media.php/229/454063_0183_Methoden_ueben_Diskussion.pdf','Klett · 45 Min.')]},
+ {mid:tile('pub'),links:[L('Veröffentlichung','','Platzhalter · Material folgt')],last:true}
+];
+
+let h='<div class="colhead com">Didaktische Kommentare</div><div class="colhead" style="text-align:center">Schema</div><div class="colhead">Materialien</div>';
+rows.forEach((r,i)=>{const o=i*3;
+ h+=`<div class="com" style="--o:${o+2}"><div class="lbl">Didaktischer Kommentar</div>${PH}</div>`;
+ h+=`<div class="mid" style="--o:${o+1}">${r.mid}${r.last?'':arrow}</div>`;
+ h+=`<div class="lnk" style="--o:${o+3}"><div class="lbl">Materialien</div>${r.raw?r.links:`<ul>${r.links.join('')}</ul>`}</div>`;
+});
+const g=document.getElementById('grid');g.innerHTML=h;
+g.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on)});
+}
+</script>
+</body>
+</html>
