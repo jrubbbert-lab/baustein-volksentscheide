@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materialportal Demokratiebildung</title>
+<meta name="claude:search" content="Materialportal des Fachkreises Demokratiebildung zu Demokratiebildung, Sozialisation, Urteilsbildung und Rassismusprävention. Links eine ausklappbare Seitenleiste mit allen Materialien nach Themenbereichen, rechts Schlagwortsuche, Filter nach Fragestellung, Art des Materials und Niveaustufe sowie Ergebniskarten. Gestaltet wie eine Verlagsplattform für Unterrichtsmaterial, mit farbigen Waben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich-freundlich, Fachkreis-Werkzeug im RBZ-Schuldesign
+   IDEA: Verlags-Materialportal (Seitenleiste + Suche + Karten), aber mit RBZ-Waben statt Fotos
+   PICTURE: die Ergebniskarten selbst – dunkler Kopfstreifen mit Niveaustufe, farbiges Wabenfeld je Phase
+   COLOUR and TYPE: hellgrauer Grund, weiße Flächen, RBZ-Wabenfarben, Gelb als Suchakzent; Source Sans 3
+   LAYOUT: Seitenleiste links (Materialbaum), großer Bereich rechts (Suche, Filter, Ergebnisse); unter 860px gestapelt */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f3f4,#11152b);--ink:light-dark(#1d2233,#eef0f8);--mute:light-dark(#5d6378,#a9aec6);
+ --card:light-dark(#ffffff,#1b2147);--line:light-dark(#d9dceb,#323a66);--hi:light-dark(#e6e7ec,#262d58);
+ --head:light-dark(#2d3138,#0c0f22);
+ --yel:#f1b434;--ora:#ee8a2c;--red:#e5603b;--pink:#e05687;--sky:#56a7dc;--ind:#2f3e8e;--vio:#6a3f8f;--tea:#2a9d8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.hexes{position:fixed;right:-60px;top:-40px;width:min(520px,60vw);pointer-events:none;opacity:.9;z-index:0}
+.top{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:26px max(3vw,14px) 0}
+.top p{margin:0;font-weight:700;color:var(--mute);font-size:15px}
+.page{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:18px max(3vw,14px) 40px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+/* Seitenleiste */
+aside{background:var(--card);border-radius:6px;padding:28px 0 18px;box-shadow:0 10px 30px -22px rgba(20,30,80,.5);position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+aside h2{font-size:32px;line-height:1.05;margin:0 26px 6px;font-weight:800}
+aside .sub{margin:0 26px 18px;color:var(--mute);font-size:14px}
+.grp{border-top:1px solid var(--line)}
+.grp>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 26px;font-weight:700}
+.grp>button:hover,.grp.open>button{background:var(--hi)}
+.grp>button:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.grp>button i,.tag i,.hxs{width:13px;height:15px;flex:none;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.grp>button em{margin-left:auto;font-style:normal;font-weight:600;font-size:13px;color:var(--mute)}
+.grp>button svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.grp.open>button svg{transform:rotate(180deg)}
+.grp ul{list-style:none;margin:0;padding:4px 0 10px;display:none}
+.grp.open ul{display:block}
+.grp li a{display:block;padding:7px 26px 7px 49px;text-decoration:none;font-size:15px;line-height:1.3}
+.grp li a:hover{background:var(--hi);text-decoration:underline}
+.grp li small{display:block;color:var(--mute);font-size:13px}
+/* Hauptbereich */
+h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:6px 0 4px;font-weight:600;text-wrap:balance}
+.q{margin:0 0 22px;color:var(--mute)}
+form{display:flex;gap:12px}
+.field{flex:1;display:flex;align-items:center;background:var(--card);border-bottom:2px solid var(--ink)}
+.field input{flex:1;border:0;background:none;padding:14px 16px;font-size:17px;outline:none}
+.field input::placeholder{color:var(--mute);font-style:italic}
+.field:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.go{width:76px;min-height:56px;border:0;border-radius:3px;background:var(--yel);cursor:pointer;display:grid;place-items:center}
+.go svg{width:26px;height:26px}
+.go:focus-visible,select:focus-visible,.reset:focus-visible,.tag:focus-visible,.open:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 6px;align-items:end}
+.filters label{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:15px}
+.filters label span{font-size:13px;font-weight:600;color:var(--mute)}
+select{appearance:none;min-height:44px;min-width:200px;padding:8px 38px 8px 12px;border:1px solid var(--line);border-radius:3px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%235d6378' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/16px;font-weight:600;cursor:pointer}
+.reset{border:0;background:none;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--mute);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0 10px;margin-bottom:22px;color:var(--mute);font-size:15px}
+.bar strong{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 10px 26px -20px rgba(20,30,80,.55);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.ch{background:var(--head);color:#fff;font-weight:700;padding:10px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic{position:relative;height:118px;background:var(--c);overflow:hidden}
+.pic svg{position:absolute;right:-14px;top:-18px;width:190px;height:150px;color:#fff;opacity:.28}
+.pic b{position:absolute;left:16px;bottom:8px;font-size:44px;line-height:1;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pic span{position:absolute;right:12px;bottom:12px;background:#fff;color:#1d2233;font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{margin:0;font-size:18px;line-height:1.25}
+.cb h3 a{text-decoration:none}.cb h3 a:hover{text-decoration:underline}
+.meta{margin:0;font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:14px;background:var(--hi)}
+.tag i{width:9px;height:10px}
+.tag:hover{text-decoration:underline}
+.open{margin-top:auto;align-self:flex-start;font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--yel);padding:4px 0}
+.note{margin:0;font-size:15px;line-height:1.45}
+.more{margin:0;padding:0;list-style:none;font-size:14px}.more li{margin:2px 0}.more a{font-weight:600;text-underline-offset:3px}
+.ph{font-size:14px;color:var(--mute);font-style:italic;margin-top:auto}
+.empty{grid-column:1/-1;background:var(--card);border-radius:6px;padding:28px;text-align:center}
+.empty p{margin:0 0 10px}
+footer{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 max(3vw,14px) 40px;font-size:14px;color:var(--mute)}
+footer p{border-top:1px solid var(--line);padding-top:12px;margin:0 0 4px}
+@media(max-width:860px){
+ .page{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;max-height:none;order:2}
+ main{order:1}
+ .hexes{opacity:.45}
+ select{min-width:0;width:100%}.filters label{flex:1 1 180px}
+}
+@media(max-width:480px){form{gap:8px}.go{width:58px}.field input{font-size:16px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.card,.grp>button svg{transition:none}}
+</style>
+</head>
+<body>
+<svg class="hexes" viewBox="0 0 560 300" aria-hidden="true">
+ <defs><polygon id="h" points="40,0 80,23 80,69 40,92 0,69 0,23"/></defs>
+ <use href="#h" x="170" y="10" fill="#f1b434"/><use href="#h" x="250" y="10" fill="#ee8a2c" opacity=".85"/><use href="#h" x="330" y="10" fill="#e05687" opacity=".8"/>
+ <use href="#h" x="410" y="-20" fill="#56a7dc" opacity=".8"/><use href="#h" x="490" y="10" fill="#6a3f8f" opacity=".75"/>
+ <use href="#h" x="370" y="80" fill="#2a9d8f" opacity=".75"/><use href="#h" x="450" y="80" fill="#2f3e8e" opacity=".7"/><use href="#h" x="530" y="80" fill="#e5603b" opacity=".7"/>
+ <use href="#h" x="490" y="150" fill="#f1b434" opacity=".6"/>
+</svg>
+
+<div class="top"><p>RBZ · Fachkreis Demokratiebildung</p></div>
+
+<div class="page">
+ <aside aria-label="Alle Materialvorschläge">
+  <h2>Materialien</h2>
+  <p class="sub">Demokratiebildung, Sozialisation und Rassismusprävention, geordnet nach Themenbereichen</p>
+  <div id="tree"></div>
+ </aside>
+
+ <main>
+  <h1 id="count">Suchergebnisse</h1>
+  <p class="q">Geprüfte Materialvorschläge des Fachkreises für Unterricht und Projekte am Berufskolleg</p>
+  <form id="f" role="search">
+   <div class="field"><input id="s" type="search" placeholder="Schlagwort eingeben, z. B. Zivilcourage, Sozialisation, Film" aria-label="Schlagwort"></div>
+   <button class="go" type="submit" aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2233" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  </form>
+  <div class="filters">
+   <label>Fragestellung<select id="fq"></select></label>
+   <label>Art des Materials<select id="fa"></select></label>
+   <label>Niveaustufe<select id="fn"></select></label>
+   <button class="reset" id="r" type="button">Filter zurücksetzen</button>
+  </div>
+  <div class="bar"><span id="active">Alle Materialien</span><span>Links laut Tabelle geprüft, Stand 09.12.2026</span></div>
+  <div class="cards" id="cards" aria-live="polite"></div>
+ </main>
+</div>
+
+<footer>
+ <p>Materialien öffnen sich in einem neuen Tab. Niveaustufe 1 = Sek. I, Niveaustufe 2 = Sek. II; Materialien für Sek. I und II erscheinen in beiden Stufen.</p>
+ <p>Grundlage: Materialtabelle „Demokratiebildung, Sozialisation und Rassismusprävention“ (Höffner und Sarioglu) sowie der Baustein Urteilsbildung des Fachkreises.</p>
+ <p>Entwurf mit KI erstellt, geprüft und angepasst.</p>
+</footer>
+
+<script>
+{
+const P={
+ urteil:{n:'Politische Urteilsbildung',c:'var(--yel)'},
+ demo:{n:'Demokratiebildung und Sozialisation',c:'var(--sky)'},
+ rass:{n:'Werte und Normen: Anti-Rassismus',c:'var(--pink)'}
+};
+const Q=['Demokratiebildung','Politische Urteilsbildung','Sozialisation','Extremismusprävention','Rechtsextremismus','Rassismus','Antisemitismus','Diskriminierung','Zivilcourage'];
+const A=['Interaktives Tool','Materialsammlung','Unterrichtsreihe','Handreichung','Arbeitsblatt','Video und Film','Online-Kurs','Buch'];
+const N=['Niveaustufe 1 (Sek. I)','Niveaustufe 2 (Sek. II)'];
+const L=(t,u)=>({t,u});
+// nr, Titel, Haupt-URL, Quelle, Umfang, Bereich, Fragestellungen (Q-Index), Art (A-Index), Niveau [1,2], Zielgruppe, Schlagwörter, Kommentar, weitere Links
+const M=[
+ ['U1','Mehr Volksentscheide auf Bundesebene? Baustein zur Urteilsbildung','https://jrubbbert-lab.github.io/baustein-volksentscheide/','Fachkreis Demokratiebildung, RBZ','Unterrichtsbaustein','urteil',[1,0],0,[2],'Berufskolleg',['Sieben Regeln der Urteilsbildung','Sander','Volksentscheid','Direkte Demokratie'],'Interaktives Schema nach Wolfgang Sanders „Sieben Regeln der Urteilsbildung“: vom Entscheidungsfall über Kriterien, Sach- und Detailurteile bis zum Gesamturteil, mit didaktischen Kommentaren und verlinkten Materialien M1 bis M4.4.',[]],
+ ['D1','Demokratische Kompetenzen erlernen und vertiefen','https://www.bildungsserver.de/berufliche-bildung/demokratiebildung-in-der-beruflichen-bildung-13157-de.html','Deutscher Bildungsserver','90 Min. bis Projekt','demo',[0],1,[1,2],'Sek. I und II',['Ausbildungsbetrieb','Berufsschule','Respekt','Partizipation','Kompromissfähigkeit','Plurale Gesellschaft','Grundrechte','Digitale Souveränität','Kritisches Denken'],'Handlungsempfehlungen, Projekte und Initiativen, Wettbewerbe, Bildungs- und Unterrichtsmaterialien, Good-Practice-Beispiele für Projekttage sowie Literatur zum Thema.',[]],
+ ['D2','Materialbox Dialogkultur: Prävention und Demokratiebildung','https://jugend-und-religion.de/infothek/infothek-materialien/1202-materialbox-dialogkultur-praevention-demokratiebildung','JuRe – Jugend und Religion','90 Min. bis Projekt','demo',[3,0],1,[1,2],'Sek. I und II',['Dialogkultur','Heterogene Lerngruppen','Schulklima'],'Besonders geeignet für heterogene Lerngruppen. Die Lernenden untersuchen, wie respektvoll miteinander diskutiert wird und wie sie das Schulklima demokratischer gestalten können.',[]],
+ ['D3','Demokratie in Aktion: Materialpaket für ein Profilseminar','https://www.forschungs-werkstatt.de/downloads/materialpaket-fuer-ein-profilseminar-demokratie-in-aktion/','Kieler Forschungswerkstatt','Projekt','demo',[1,0],2,[1,2],'Sek. I und II',['Projektentwicklung','Projektplanung','Reflexion','Bewertung'],'Vollständige Unterrichtsreihe mit didaktischer Kommentierung, Arbeitsblättern zur politischen Urteilsbildung, Projektplanung und Projektentwicklung, Reflexionsinstrumenten sowie Präsentations- und Bewertungsmaterialien.',[]],
+ ['D4','Sozialisation: Arbeitsblätter und Erklärvideos','https://www.bpb.de/mediathek/video/223639/sozialisation/','bpb-Mediathek','90 Min.','demo',[2],5,[1,2],'Sek. I und II',['Animationsvideo','Primärsozialisation','Sekundärsozialisation','Sozialisationsinstanzen','Sozialisationsfaktoren'],'Animationsvideo (ca. 7 Min.), sehr gut für eine erste Doppelstunde. Das Video ist sprachlich relativ zugänglich. Die Aufgaben können am Berufskolleg durch anspruchsvollere Transferfragen ergänzt werden.',[]],
+ ['D5','Bildungsmediathek NRW','https://bildungsmediathek-nrw.de/','Medienzentren NRW','90 Min. bis Projekt','demo',[0,2],1,[1,2],'Sek. I und II',['Grundrechte','Toleranz','Partizipation','Erklärfilme'],'Verlässliche Plattform mit Erklärfilmen, Dokumentationen und interaktiven Arbeitsmaterialien sowie einfacher Verwaltung von Schülerzugängen.',[]],
+ ['D6','Demokratieerziehung und demokratische Sozialisation','https://www.politische-bildung.nrw/mediathek/paedagogische-handreichungen','Landeszentrale für politische Bildung NRW','variabel','demo',[0,2,5],3,[1,2],'Sek. I und II',['Demokratieverständnis','Europa','Anerkennungskultur','Planspiele'],'Pädagogische Handreichungen mit praxisnahen Workshops, Planspielen und Konzepten zu Anerkennungskultur, Europa und Antirassismus. Sie helfen, Toleranz und politische Teilhabe im Schulalltag zu verankern.',[L('Schulministerium NRW: Demokratie gestalten','https://www.schulministerium.nrw/demokratie-gestalten')]],
+ ['R1','Handreichung „Rassismuskritische Bildung“','https://landesintegrationsrat.nrw/wp-content/uploads/Broschueren/Handreichung_Rassismus_1-5-1.pdf','Landesintegrationsrat NRW','1–6 UE à 45 Min.','rass',[5,8],3,[1,2],'Sek. I und II (ab Kl. 8)',['Alltagsrassismus','Hassrede','Racial Profiling','Schule ohne Rassismus','„Rasse“ im Grundgesetz'],'Ausgearbeitete Unterrichtseinheiten mit Arbeitsblättern, Fallbeispielen und Methoden. Konsequent praxisorientiert: Die Lernenden erkennen und hinterfragen Rassismus und lernen, aktiv dagegen einzutreten. Der Link zeigt die ersten 5 Seiten; die 98-seitige Printversion ist kostenlos bestellbar über info@landesintegrationsrat.nrw.',[]],
+ ['R2','Verknüpfungen: Ansätze für die antisemitismus- und rassismuskritische Bildung','https://www.politische-bildung.nrw/fileadmin/imperia/md/content/pdf-publikationen/Handreichung_BildungsBausteine_Ansaetze_fuer_antisemitismus_und_rassismuskritische_Bildung.pdf','Bildungsbausteine e. V. und lpb NRW','30 Min. bis 10 Std.','rass',[5,6,7],3,[1,2],'Sek. I und II (ab Kl. 9)',['Intersektionalität','Klassismus','Stereotype','Erinnerungskultur','Nahostkonflikt','Comics'],'Methodenhandreichung (64 Seiten) zur Auseinandersetzung mit Rassismus, Antisemitismus und dem Nahostkonflikt im Unterricht, u. a. mit biografischen Annäherungen und Selbst- und Fremdzuschreibungen zu Judentum und Islam.',[]],
+ ['R3','Contra – Plädoyer für Naima','https://www.qua-lis.nrw.de/schulentwicklung/interkulturelle-bildung/filme-im-unterricht/contra-plaedoyer-fuer-naima','QUA-LiS NRW','variabel','rass',[5,7],6,[1,2],'Sek. I und II (ab Kl. 9)',['Spielfilm','Einwanderung','Vorurteile','Streitkultur','Logineo'],'Moodle-Kurs zum Film „Contra“ mit technischen, didaktischen und methodischen Hinweisen sowie Übungen auf unterschiedlichen Schwierigkeitsstufen, dazu Fallbeispiele zu Diskriminierung im Schul- und Arbeitsalltag. Importierbar ins Logineo NRW LMS oder als Demo nutzbar; zusätzlich gibt es einen Lehrkräfte-Kurs.',[]],
+ ['R4','Alltäglicher Rassismus (Themenblätter Nr. 110)','https://www.bpb.de/shop/materialien/themenblaetter/224136/alltaeglicher-rassismus/','bpb Themenblätter im Unterricht','ca. 90 Min.','rass',[5],4,[1,2],'Sek. I und II',['Perspektivwechsel','Gleichwertigkeit','Funktionsweisen von Rassismus'],'Doppelseitiges Arbeitsblatt und 2 Kopiervorlagen, dazu umfangreiche didaktische Hinweise für Lehrkräfte. Material von 2017, eine Aktualisierung ist nötig.',[]],
+ ['R5','Wo begegnet uns Rassismus? Mit Zivilcourage gegen rassistische Vorurteile','https://www.bpb.de/system/files/dokument_pdf/UM_Rassismus_BpB_final2.pdf','bpb und Georg-Eckert-Institut („Zwischentöne“)','4 × 45 Min.','rass',[5,8],2,[1],'Sek. I',['Kolonialismus','Rassentheorien','UNESCO-Erklärung','NSU','Racial Profiling'],'Unterrichtsmodul mit Fallbeispielen, Texten und Videobeiträgen, konkreten Handlungsoptionen bei Diskriminierung und Übergriffen und starkem Lebensweltbezug.',[L('Eintrag auf mundo.schule','https://mundo.schule/details/SODIX-0001103916')]],
+ ['R6','Rassismus begegnen: Kurzfilme zu gruppenbezogener Menschenfeindlichkeit','https://www.bpb.de/lernen/angebote/begegnen/','bpb-Mediathek','je 4 Min.','rass',[5,7,8],5,[1,2],'Zielgruppe nicht angegeben',['Perspektivwechsel','Wandzeitungen','Ableismus','Antimuslimischer Rassismus','Queerfeindlichkeit','Sexismus'],'Kurze Filme mit Stopp-Stellen und Reflexionsfragen, um Zivilcourage und Perspektivwechsel einzuüben. Ergänzend Wandzeitungen zu 8 Themen, darunter Antisemitismus, Klassismus und Rassismus gegen Sinti und Roma. Leitfrage: Was kann man gegen strukturellen Rassismus tun?',[]],
+ ['R7','Rechtsextremismus: Materialien und Methoden für die pädagogische Praxis','https://www.bpb.de/themen/rechtsextremismus/infopool-rechtsextremismus/550489/materialien-und-methoden-fuer-die-paedagogische-praxis/','bpb Infopool Rechtsextremismus','variabel','rass',[4,3],1,[1,2],'Sek. I und II',['Materialpool'],'Umfangreicher Materialpool, noch auszuwerten.',[]],
+ ['R8','Ich und die Anderen: Rassismus','https://www.planet-schule.de/schwerpunkt/ich-und-die-anderen/rassismus-film-100.html','planet schule','6–8 UE à 45 Min.','rass',[5,7,4],5,[1,2],'Sek. I und II (ab Kl. 8)',['Film','Stationenlernen','Hautfarbe','Black Lives Matter','Vorurteile','Religion'],'Film (30 Min.) mit Unterrichtsentwurf, Arbeitsblättern und Stationenlernen.',[L('Unterrichtsentwurf und Material','https://www.planet-schule.de/schwerpunkt/ich-und-die-anderen/rassismus-unterricht-100.html')]],
+ ['R9','Betriebe und Berufsschulen in NRW aktiv für Demokratie und Vielfalt','https://betriebliche-demokratiekompetenz.de/projekt/betriebe-und-berufsschulen-in-nrw-aktiv-fuer-demokratie-und-vielfalt/','Projekt betriebliche Demokratiekompetenz','–','rass',[5,0],1,[1,2],'Zielgruppe nicht angegeben',['Berufsschule','Ausbildungsbetrieb','Gute Praxis','Schulweite Antirassismus-Arbeit'],'Das Projekt läuft nicht mehr, bietet aber zahlreiche spannende Verlinkungen, vor allem in den Bereichen „Wissen“ und „Gute Praxis“ (dort auch Anregungen für die schulweite Antirassismus-Arbeit).',[]],
+ ['R10','Antisemitismus und Rassismus. Unterrichtsimpulse','https://www.bs-anne-frank.de/fileadmin/content/Publikationen/Weiteres_P%C3%A4dagogisches_Material/FAZ_BS_Rassismus_Antisemitismus.pdf','FAZ und Bildungsstätte Anne Frank','variabel','rass',[5,6],4,[2],'Sek. II (***)',['Zeitungstexte','Anspruchsvoll'],'Anspruchsvolle FAZ-Texte und Arbeitsblätter mit methodisch-didaktischen Hinweisen.',[]],
+ ['R11','Anti-Rassismus für Schüler*innen','','Anna-Lena Lutz / Stephen Guy, Verlag an der Ruhr 2026','variabel','rass',[5,7],7,[1,2],'Sek. I und II (ab Kl. 7)',['Allyship','Eurozentrismus','Diskriminierungsfreie Sprache'],'Arbeitsblätter, Aufgaben und Impulse, um Mechanismen von Diskriminierung zu verstehen, eurozentristische Narrative aufzudecken, diskriminierungsfreie Sprache zu verwenden und durch „Allyship“ Betroffene zu unterstützen. Dazu: „Anti-Rassismus für Lehrkräfte“ (2023).',[]]
+].map(([nr,t,u,src,d,ph,q,a,n,zg,tags,k,more],i)=>({i,nr,t,u,src,d,ph,q,a,n,zg,tags,k,more}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ext=(u,inner,cls)=>`<a${cls?` class="${cls}"`:''} href="${esc(u)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+const chev='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const hexPic='<svg viewBox="0 0 190 150" aria-hidden="true"><g fill="currentColor"><polygon points="60,10 95,30 95,70 60,90 25,70 25,30"/><polygon points="135,10 170,30 170,70 135,90 100,70 100,30"/><polygon points="98,75 133,95 133,135 98,155 63,135 63,95"/></g></svg>';
+const opt=(el,label,list)=>{el.innerHTML=`<option value="">${label}</option>`+list.map((v,i)=>`<option value="${i}">${esc(v)}</option>`).join('')};
+opt($('fq'),'Alle Fragestellungen',Q);opt($('fa'),'Alle Arten',A);opt($('fn'),'Beide Niveaustufen',N);
+
+// Seitenleiste
+$('tree').innerHTML=Object.entries(P).map(([k,p],gi)=>{const ms=M.filter(m=>m.ph===k);const o=gi<2;
+ return `<div class="grp${o?' open':''}" style="--c:${p.c}"><button type="button" aria-expanded="${o}"><i></i>${p.n}<em>${ms.length}</em>${chev}</button><ul>${ms.map(m=>`<li>${m.u?ext(m.u,`${esc(m.nr)} · ${esc(m.t)}<small>${esc(m.src)} · ${esc(m.d)}</small>`):`<a href="#" data-i="${m.i}">${esc(m.nr)} · ${esc(m.t)}<small>${esc(m.src)} · ohne Link</small></a>`}</li>`).join('')}</ul></div>`}).join('');
+$('tree').addEventListener('click',e=>{
+ const b=e.target.closest('.grp>button');
+ if(b){const g=b.parentElement;const o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);return}
+ const a=e.target.closest('a[data-i]');if(a){e.preventDefault();$('s').value=M[a.dataset.i].nr;render()}
+});
+
+const card=m=>{const p=P[m.ph];
+ return `<article class="card" style="--c:${p.c}"><div class="ch" title="${esc(m.zg)}">${esc(m.zg)}</div>
+ <div class="pic">${hexPic}<b>${esc(m.nr)}</b><span>${esc(A[m.a])}</span></div>
+ <div class="cb"><h3>${m.u?ext(m.u,esc(m.t)):esc(m.t)}</h3>
+ <p class="meta">${esc(m.src)} · ${esc(m.d)}</p>
+ <p class="note">${esc(m.k)}</p>
+ <div class="tags">${m.q.map(x=>`<button class="tag" type="button" data-q="${x}"><i></i>${esc(Q[x])}</button>`).join('')}${m.tags.map(t=>`<button class="tag" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+ ${m.more.length?`<ul class="more">${m.more.map(l=>`<li>${ext(l.u,esc(l.t)+' ↗')}</li>`).join('')}</ul>`:''}
+ ${m.u?ext(m.u,'Material öffnen ↗','open'):'<p class="ph">Buch, im Handel erhältlich</p>'}</div></article>`};
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function render(){
+ const s=norm($('s').value.trim()),q=$('fq').value,a=$('fa').value,n=$('fn').value;
+ const r=M.filter(m=>(q===''||m.q.includes(+q))&&(a===''||m.a===+a)&&(n===''||m.n.includes(+n+1))&&
+  (!s||s.split(/\s+/).every(w=>norm([m.nr,m.t,m.src,A[m.a],P[m.ph].n,m.zg,m.k,...m.q.map(x=>Q[x]),...m.tags].join(' ')).includes(w))));
+ $('count').textContent=`${r.length} ${r.length===1?'Suchergebnis':'Suchergebnisse'}`;
+ const act=[s&&`„${$('s').value.trim()}“`,q!==''&&Q[q],a!==''&&A[a],n!==''&&N[n]].filter(Boolean);
+ $('active').innerHTML=act.length?'Gefiltert nach: <strong>'+act.map(esc).join(' · ')+'</strong>':'Alle Materialien';
+ $('cards').innerHTML=r.length?r.map(card).join(''):'<div class="empty"><p><strong>Keine Materialien gefunden.</strong></p><p>Lockere einen Filter oder versuche ein anderes Schlagwort.</p><button class="reset" type="button" data-reset>Alle Filter zurücksetzen</button></div>';
+ try{localStorage.setItem('mp-filter2',JSON.stringify({s:$('s').value,q,a,n}))}catch(e){}
+}
+const reset=()=>{$('s').value='';$('fq').value=$('fa').value=$('fn').value='';render()};
+try{const v=JSON.parse(localStorage.getItem('mp-filter2')||'null');if(v){$('s').value=v.s||'';$('fq').value=v.q||'';$('fa').value=v.a||'';$('fn').value=v.n||''}}catch(e){}
+$('f').addEventListener('submit',e=>{e.preventDefault();render()});
+$('s').addEventListener('input',render);
+['fq','fa','fn'].forEach(id=>$(id).addEventListener('change',render));
+$('r').addEventListener('click',reset);
+$('cards').addEventListener('click',e=>{
+ const t=e.target.closest('.tag');
+ if(t){if(t.dataset.q!==undefined){$('fq').value=t.dataset.q}else{$('s').value=t.dataset.t}render();return}
+ if(e.target.closest('[data-reset]'))reset();
+});
+render();
+}
+</script>
+</body>
+</html>
